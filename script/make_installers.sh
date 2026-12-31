@@ -20,8 +20,9 @@ version_from_project() {
 VERSION="$(version_from_project)"
 BUILD_APP="$DERIVED_DATA/Build/Products/Release/$APP_NAME.app"
 RELEASE_APP="$RELEASE_DIR/$APP_NAME.app"
-ZIP_PATH="$RELEASE_DIR/$APP_NAME-$VERSION-macOS.zip"
-DMG_PATH="$RELEASE_DIR/$APP_NAME-$VERSION-macOS.dmg"
+ZIP_PATH="$RELEASE_DIR/$APP_NAME-$VERSION-universal.zip"
+DMG_PATH="$RELEASE_DIR/$APP_NAME-$VERSION-universal.dmg"
+PKG_PATH="$RELEASE_DIR/$APP_NAME-$VERSION-universal.pkg"
 CHECKSUM_PATH="$RELEASE_DIR/SHA256SUMS.txt"
 
 generate_project_if_needed() {
@@ -37,7 +38,8 @@ build_release_app() {
     -scheme "$APP_NAME" \
     -configuration Release \
     -derivedDataPath "$DERIVED_DATA" \
-    -destination 'platform=macOS' \
+    -destination 'generic/platform=macOS' \
+    ONLY_ACTIVE_ARCH=NO \
     build >"$BUILD_LOG" 2>&1 || {
       tail -n 200 "$BUILD_LOG" >&2
       return 1
@@ -46,7 +48,9 @@ build_release_app() {
 
 verify_bundle_contents() {
   [[ -x "$RELEASE_APP/Contents/MacOS/$APP_NAME" ]]
-  [[ -x "$RELEASE_APP/Contents/Helpers/KeepMirrorHelper" ]]
+  lipo "$RELEASE_APP/Contents/MacOS/$APP_NAME" -verify_arch arm64
+  lipo "$RELEASE_APP/Contents/MacOS/$APP_NAME" -verify_arch x86_64
+  [[ -d "$RELEASE_APP/Contents/Frameworks/Sparkle.framework" ]]
   [[ -f "$RELEASE_APP/Contents/Resources/profile.png" ]]
   [[ -f "$RELEASE_APP/Contents/Resources/KeepMirror.icns" ]]
 }
@@ -93,7 +97,8 @@ customize_dmg_window() {
       awk '/^\/dev\// { device = $1 } END { print device }'
   )"
 
-  osascript <<EOF >/dev/null
+  # Window layout is cosmetic; headless CI runners may refuse to script Finder.
+  osascript <<EOF >/dev/null || echo "warning: could not style the DMG window" >&2
 tell application "Finder"
   set mountedFolder to POSIX file "$DMG_MOUNT" as alias
   open mountedFolder
@@ -124,6 +129,33 @@ EOF
   detach_dmg_mount
 }
 
+# Component installer for people who prefer a wizard (or MDM) over drag-and-drop.
+build_pkg() {
+  local root="$RELEASE_DIR/.pkg-root"
+  local components="$RELEASE_DIR/.components.plist"
+  mkdir -p "$root"
+  ditto "$RELEASE_APP" "$root/$APP_NAME.app"
+  pkgbuild --analyze --root "$root" "$components" >/dev/null
+  # Always install into /Applications, even if another copy exists elsewhere.
+  plutil -replace 0.BundleIsRelocatable -bool NO "$components"
+  pkgbuild --root "$root" --component-plist "$components" \
+    --install-location /Applications --identifier com.adhamhaithameid.keepmirror \
+    --version "$VERSION" "$PKG_PATH" >/dev/null
+  rm -rf "$root" "$components"
+}
+
+# Smaller single-architecture downloads.
+build_thin_zips() {
+  local arch thin
+  for arch in arm64 x86_64; do
+    thin="$RELEASE_DIR/.thin-$arch/$APP_NAME.app"
+    ditto --arch "$arch" "$RELEASE_APP" "$thin"
+    /usr/bin/codesign --force --deep --sign - --timestamp=none "$thin" 2>/dev/null
+    ditto -c -k --sequesterRsrc --keepParent "$thin" "$RELEASE_DIR/$APP_NAME-$VERSION-$arch.zip"
+    rm -rf "$RELEASE_DIR/.thin-$arch"
+  done
+}
+
 verify_dmg_contents() {
   detach_dmg_mount
   rm -rf "$DMG_MOUNT" >/dev/null 2>&1 || true
@@ -150,7 +182,7 @@ generate_project_if_needed
 build_release_app
 
 ditto "$BUILD_APP" "$RELEASE_APP"
-/usr/bin/codesign --force --sign - --deep --timestamp=none "$RELEASE_APP" >/dev/null
+/usr/bin/codesign --force --sign - --deep --timestamp=none "$RELEASE_APP" 2>/dev/null
 /usr/bin/codesign --verify --deep --strict "$RELEASE_APP"
 verify_bundle_contents
 
@@ -172,11 +204,16 @@ customize_dmg_window
 hdiutil convert "$TEMP_DMG" -format UDZO -o "$DMG_PATH" >/dev/null
 verify_dmg_contents
 
-shasum -a 256 "$ZIP_PATH" "$DMG_PATH" >"$CHECKSUM_PATH"
+build_pkg
+build_thin_zips
+
+(cd "$RELEASE_DIR" && shasum -a 256 "$APP_NAME-$VERSION"-* >"$CHECKSUM_PATH")
 
 echo "Created local installable artifacts (ad hoc signed):"
 echo "  $RELEASE_APP"
 echo "  $ZIP_PATH"
 echo "  $DMG_PATH"
+echo "  $PKG_PATH"
+echo "  $RELEASE_DIR/$APP_NAME-$VERSION-{arm64,x86_64}.zip"
 echo "  $CHECKSUM_PATH"
 echo "For public notarized builds, run ./script/notarize_release.sh with Developer ID credentials configured."

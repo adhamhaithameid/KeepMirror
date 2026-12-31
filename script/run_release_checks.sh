@@ -64,7 +64,9 @@ verify_release_app_footprint() {
   local network_socket_count
 
   [[ -x "$release_app/Contents/MacOS/$APP_NAME" ]]
-  [[ -x "$release_app/Contents/Helpers/KeepMirrorHelper" ]]
+  lipo "$release_app/Contents/MacOS/$APP_NAME" -verify_arch arm64
+  lipo "$release_app/Contents/MacOS/$APP_NAME" -verify_arch x86_64
+  [[ -d "$release_app/Contents/Frameworks/Sparkle.framework" ]]
   [[ -f "$release_app/Contents/Resources/profile.png" ]]
   [[ -f "$release_app/Contents/Resources/KeepMirror.icns" ]]
   [[ -f "$release_app/Contents/Resources/brand-mark.png" ]]

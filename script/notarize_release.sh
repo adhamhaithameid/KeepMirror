@@ -13,8 +13,8 @@ version_from_project() {
 
 VERSION="$(version_from_project)"
 RELEASE_APP="$RELEASE_DIR/$APP_NAME.app"
-ZIP_PATH="$RELEASE_DIR/$APP_NAME-$VERSION-macOS.zip"
-DMG_PATH="$RELEASE_DIR/$APP_NAME-$VERSION-macOS.dmg"
+ZIP_PATH="$RELEASE_DIR/$APP_NAME-$VERSION-universal.zip"
+DMG_PATH="$RELEASE_DIR/$APP_NAME-$VERSION-universal.dmg"
 CHECKSUM_PATH="$RELEASE_DIR/SHA256SUMS.txt"
 
 DEVELOPER_ID_APPLICATION="${DEVELOPER_ID_APPLICATION:-}"
@@ -57,18 +57,18 @@ rebuild_archives() {
 }
 
 sign_release_app() {
-  /usr/bin/codesign \
-    --force \
-    --sign "$DEVELOPER_ID_APPLICATION" \
-    --timestamp \
-    --options runtime \
-    "$RELEASE_APP/Contents/Helpers/KeepMirrorHelper"
+  local sparkle="$RELEASE_APP/Contents/Frameworks/Sparkle.framework"
+  local item
 
-  /usr/bin/codesign \
-    --force \
-    --sign "$DEVELOPER_ID_APPLICATION" \
-    --timestamp \
-    --options runtime \
+  # Inside out: Sparkle's helpers, then the framework, then the app.
+  for item in "$sparkle/Versions/B/XPCServices/"*.xpc "$sparkle/Versions/B/Autoupdate" \
+              "$sparkle/Versions/B/Updater.app" "$sparkle"; do
+    /usr/bin/codesign --force --sign "$DEVELOPER_ID_APPLICATION" --timestamp \
+      --options runtime --preserve-metadata=entitlements "$item"
+  done
+
+  /usr/bin/codesign --force --sign "$DEVELOPER_ID_APPLICATION" --timestamp \
+    --options runtime --entitlements "$ROOT_DIR/KeepMirror/KeepMirror.entitlements" \
     "$RELEASE_APP"
 
   /usr/bin/codesign --verify --deep --strict "$RELEASE_APP"

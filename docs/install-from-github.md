@@ -4,6 +4,13 @@
 
 - macOS 13.0 or newer
 
+## Homebrew
+
+```sh
+brew tap adhamhaithameid/keepmirror https://github.com/adhamhaithameid/KeepMirror
+brew install --cask keepmirror
+```
+
 ## 1. Download
 
 Download the latest release from:
@@ -38,6 +45,8 @@ Click the menu bar icon to open the mirror popover.
 
 If macOS blocks launch:
 
-1. Right-click `KeepMirror.app`
-2. Choose Open
-3. Confirm Open in the dialog
+1. Try to open `KeepMirror.app` once
+2. Open System Settings -> Privacy & Security
+3. Click "Open Anyway" next to the KeepMirror message
+
+Because the app is not signed with an Apple Developer ID, macOS can ask for camera access again after an update.

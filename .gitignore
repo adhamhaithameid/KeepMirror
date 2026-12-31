@@ -16,3 +16,10 @@ KeepClean.xcodeproj/xcuserdata/
 *.xcresult
 *.profraw
 Buy Me a Coffee Graphics/
+.wrangler/
+dist/
+.repodeck/
+.claude/cache/
+web/node_modules/
+web/build/
+web/.svelte-kit/
