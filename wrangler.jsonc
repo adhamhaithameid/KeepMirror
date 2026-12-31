@@ -1,0 +1,6 @@
+{
+  // Cloudflare Pages, not Workers: Pages accepts a custom domain whose DNS is hosted elsewhere, as is-a.dev is.
+  "name": "keepmirror",
+  "pages_build_output_dir": "web/build",
+  "compatibility_date": "2026-12-01"
+}

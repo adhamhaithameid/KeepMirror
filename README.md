@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="https://keepmirror.pages.dev">Website</a> ·
   <a href="https://github.com/adhamhaithameid/KeepMirror/releases">Download</a> ·
   <a href="docs/install-from-github.md">Install Guide</a> ·
   <a href="docs/faq.md">FAQ</a> ·
@@ -47,6 +48,19 @@ The app stays lightweight, local, and out of the way.
 - Notch hover mode on notch-enabled Macs
 - Global hotkey (default: Command+Shift+M)
 - Start at login support
+- Siri and Shortcuts actions (open, close, take photo, streak)
+- Local stats, streaks and achievements
+- Optional notifications and signed in-app updates
+- Universal build for Apple silicon and Intel
+
+## Install
+
+```sh
+brew tap adhamhaithameid/keepmirror https://github.com/adhamhaithameid/KeepMirror
+brew install --cask keepmirror
+```
+
+Or download the `.dmg` or `.pkg` from [Releases](https://github.com/adhamhaithameid/KeepMirror/releases).
 
 ## How it works
 
@@ -70,7 +84,7 @@ See [Permissions](docs/permissions.md) for details.
 
 ## Privacy
 
-KeepMirror runs locally on your Mac and does not include analytics, tracking, or account services.
+KeepMirror runs locally on your Mac and does not include analytics, tracking, or account services. The only network request is the update check, which you can turn off.
 
 See [Privacy](docs/privacy.md).
 
@@ -79,6 +93,7 @@ See [Privacy](docs/privacy.md).
 - [Install Guide](docs/install-from-github.md)
 - [FAQ](docs/faq.md)
 - [Safety](docs/safety.md)
+- [Releasing](docs/releasing.md)
 - [Troubleshooting](docs/troubleshooting.md)
 - [Permissions](docs/permissions.md)
 - [Architecture](docs/architecture.md)

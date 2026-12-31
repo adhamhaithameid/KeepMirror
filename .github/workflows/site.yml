@@ -1,0 +1,36 @@
+name: Website
+
+# Needs repository secrets CLOUDFLARE_API_TOKEN (Pages: Edit) and CLOUDFLARE_ACCOUNT_ID.
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "repodeck.config.json", "wrangler.jsonc"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Build the website
+        run: |
+          npm ci --prefix web
+          npm run build --prefix web
+          npx --yes github:adhamhaithameid/repodeck addons sync --published
+          npx --yes github:adhamhaithameid/repodeck build --out web/build/links
+
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy web/build --project-name=keepmirror --branch=main
