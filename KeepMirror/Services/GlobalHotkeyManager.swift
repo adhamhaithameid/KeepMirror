@@ -53,7 +53,7 @@ final class GlobalHotkeyManager {
 
     private func register(keyCode: UInt32 = UInt32(kVK_ANSI_M),
                           modifiers: UInt32 = UInt32(cmdKey | shiftKey)) {
-        var id = EventHotKeyID(signature: 0x6B6D6972, id: 1)
+        let id = EventHotKeyID(signature: 0x6B6D6972, id: 1)
         RegisterEventHotKey(
             keyCode, modifiers, id,
             GetApplicationEventTarget(), 0, &hotKeyRef

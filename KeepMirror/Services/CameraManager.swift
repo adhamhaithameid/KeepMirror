@@ -24,7 +24,6 @@ final class CameraManager: NSObject, ObservableObject, @unchecked Sendable {
 
     @MainActor @Published private(set) var availableCameras: [CameraDevice] = []
     @MainActor @Published private(set) var availableMics:   [MicDevice]   = []
-    @MainActor @Published private(set) var micLevel:        Float          = 0
     @MainActor @Published private(set) var isRunning:       Bool           = false
     @MainActor @Published private(set) var permissionGranted:    Bool      = false
     @MainActor @Published private(set) var micPermissionGranted: Bool      = false
@@ -40,11 +39,6 @@ final class CameraManager: NSObject, ObservableObject, @unchecked Sendable {
     )
 
     private nonisolated(unsafe) var currentCameraInput:  AVCaptureDeviceInput?
-    private nonisolated(unsafe) var currentMicInput:     AVCaptureDeviceInput?
-    private nonisolated(unsafe) var currentAudioOutput:  AVCaptureAudioDataOutput?   // FRESH each session
-    private nonisolated(unsafe) var currentAudioQueue:   DispatchQueue?
-    private nonisolated(unsafe) var audioDelegate:       AudioLevelDelegate?
-
     // Photo delegates kept alive until capture completes (max 10)
     private nonisolated(unsafe) var photoDelegates: [PhotoCaptureDelegate] = []
     private nonisolated(unsafe) let photoOutput = AVCapturePhotoOutput()
@@ -148,14 +142,11 @@ final class CameraManager: NSObject, ObservableObject, @unchecked Sendable {
     // MARK: - Session control
 
     /// Start the full session. Stops any running session first, then reconfigures.
-    func startSession(cameraID: String, micID: String, micEnabled: Bool,
-                      flipped: Bool, quality: AVCaptureSession.Preset) {
+    func startSession(cameraID: String, flipped: Bool, quality: AVCaptureSession.Preset) {
         sessionQueue.async { [weak self] in
             guard let self else { return }
             if self.session.isRunning { self.session.stopRunning() }
-            self.tearDownAudioUnsafe()   // always start fresh
-            self.configureSession(cameraID: cameraID, micID: micID,
-                                  micEnabled: micEnabled, flipped: flipped, quality: quality)
+            self.configureSession(cameraID: cameraID, flipped: flipped, quality: quality)
             self.session.startRunning()
             Task { @MainActor in self.isRunning = true }
         }
@@ -167,15 +158,13 @@ final class CameraManager: NSObject, ObservableObject, @unchecked Sendable {
         sessionQueue.sync { [weak self] in
             guard let self, self.session.isRunning else { return }
             self.session.stopRunning()
-            self.tearDownAudioUnsafe()
         }
-        Task { @MainActor in self.isRunning = false; self.micLevel = 0 }
+        Task { @MainActor in self.isRunning = false }
     }
 
     // MARK: - Configuration (sessionQueue only)
 
-    private func configureSession(cameraID: String, micID: String, micEnabled: Bool,
-                                   flipped: Bool, quality: AVCaptureSession.Preset) {
+    private func configureSession(cameraID: String, flipped: Bool, quality: AVCaptureSession.Preset) {
         session.beginConfiguration()
         defer { session.commitConfiguration() }
 
@@ -185,7 +174,6 @@ final class CameraManager: NSObject, ObservableObject, @unchecked Sendable {
         session.inputs.forEach  { session.removeInput($0) }
         session.outputs.forEach { session.removeOutput($0) }
         currentCameraInput = nil
-        currentMicInput    = nil
 
         // ── Camera input ──────────────────────────────────────────────────
         let cam = AVCaptureDevice.DiscoverySession(
@@ -206,60 +194,6 @@ final class CameraManager: NSObject, ObservableObject, @unchecked Sendable {
 
         // ── Mirroring ─────────────────────────────────────────────────────
         applyMirrorUnsafe(flipped: flipped)
-
-        // ── Mic (always create fresh output/delegate/queue) ───────────────
-        if micEnabled && AVCaptureDevice.authorizationStatus(for: .audio) == .authorized {
-            addMicUnsafe(micID: micID)
-        }
-    }
-
-    /// Must be called on sessionQueue. Creates FRESH audio output every time
-    /// to avoid the `canAddOutput → false` bug with reused instances.
-    private func addMicUnsafe(micID: String) {
-        let mic = AVCaptureDevice.DiscoverySession(
-            deviceTypes: [.builtInMicrophone, .externalUnknown],
-            mediaType: .audio, position: .unspecified
-        ).devices.first(where: { $0.uniqueID == micID })
-            ?? AVCaptureDevice.default(for: .audio)
-
-        guard let mic else { return }
-
-        do {
-            let micInput = try AVCaptureDeviceInput(device: mic)
-            guard session.canAddInput(micInput) else { return }
-            session.addInput(micInput)
-            currentMicInput = micInput
-        } catch {
-            return   // no mic available or not authorised
-        }
-
-        // Fresh output + fresh queue + fresh delegate every single time
-        let output   = AVCaptureAudioDataOutput()
-        let queue    = DispatchQueue(label: "com.keepmirror.audio", qos: .utility)
-        let delegate = AudioLevelDelegate { [weak self] level in
-            Task { @MainActor in self?.micLevel = level }
-        }
-
-        output.setSampleBufferDelegate(delegate, queue: queue)
-
-        guard session.canAddOutput(output) else { return }
-        session.addOutput(output)
-
-        // Retain all three so they are not GC'd during the session
-        currentAudioOutput = output
-        currentAudioQueue  = queue
-        audioDelegate      = delegate
-    }
-
-    private func tearDownAudioUnsafe() {
-        if let out = currentAudioOutput {
-            out.setSampleBufferDelegate(nil, queue: nil)
-            if session.outputs.contains(out) { session.removeOutput(out) }
-        }
-        currentAudioOutput = nil
-        currentAudioQueue  = nil
-        audioDelegate      = nil
-        Task { @MainActor in self.micLevel = 0 }
     }
 
     private func applyMirrorUnsafe(flipped: Bool) {
@@ -298,19 +232,6 @@ final class CameraManager: NSObject, ObservableObject, @unchecked Sendable {
         }
     }
 
-    func reconfigureMic(micID: String, micEnabled: Bool) {
-        sessionQueue.async { [weak self] in
-            guard let self else { return }
-            self.session.beginConfiguration()
-            if let old = self.currentMicInput { self.session.removeInput(old); self.currentMicInput = nil }
-            self.tearDownAudioUnsafe()
-            if micEnabled && AVCaptureDevice.authorizationStatus(for: .audio) == .authorized {
-                self.addMicUnsafe(micID: micID)
-            }
-            self.session.commitConfiguration()
-        }
-    }
-
     // MARK: - Photo capture
 
     func capturePhoto(completion: @escaping @Sendable (NSImage?) -> Void) {
@@ -326,78 +247,6 @@ final class CameraManager: NSObject, ObservableObject, @unchecked Sendable {
         if photoDelegates.count > 10 { photoDelegates.removeFirst() }
         photoDelegates.append(delegate)
         photoOutput.capturePhoto(with: settings, delegate: delegate)
-    }
-}
-
-// MARK: - AudioLevelDelegate
-
-private final class AudioLevelDelegate: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate, @unchecked Sendable {
-    let onLevel: @Sendable (Float) -> Void
-    // Exponential smoothing state — fast attack, slow decay
-    private var smoothed: Float = 0
-
-    init(onLevel: @escaping @Sendable (Float) -> Void) { self.onLevel = onLevel }
-
-    func captureOutput(_ output: AVCaptureOutput, didOutput buf: CMSampleBuffer, from connection: AVCaptureConnection) {
-        // ── Step 1: determine required buffer-list size (handles any channel count) ──
-        var listSize: Int = 0
-        let sizeStatus = CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer(
-            buf,
-            bufferListSizeNeededOut: &listSize,
-            bufferListOut: nil,
-            bufferListSize: 0,
-            blockBufferAllocator: nil,
-            blockBufferMemoryAllocator: nil,
-            flags: kCMSampleBufferFlag_AudioBufferList_Assure16ByteAlignment,
-            blockBufferOut: nil
-        )
-        guard sizeStatus == noErr, listSize > 0 else { return }
-
-        // ── Step 2: allocate exactly the right size and fill ──
-        let rawPtr = UnsafeMutableRawPointer.allocate(byteCount: listSize, alignment: 16)
-        defer { rawPtr.deallocate() }
-        let listPtr = rawPtr.bindMemory(to: AudioBufferList.self, capacity: 1)
-
-        var block: CMBlockBuffer?
-        let fillStatus = CMSampleBufferGetAudioBufferListWithRetainedBlockBuffer(
-            buf,
-            bufferListSizeNeededOut: nil,
-            bufferListOut: listPtr,
-            bufferListSize: listSize,
-            blockBufferAllocator: nil,
-            blockBufferMemoryAllocator: nil,
-            flags: kCMSampleBufferFlag_AudioBufferList_Assure16ByteAlignment,
-            blockBufferOut: &block
-        )
-        guard fillStatus == noErr else { return }
-
-        // ── Step 3: RMS across all channels ──
-        let abl = UnsafeMutableAudioBufferListPointer(listPtr)
-        var sumSq: Float = 0
-        var totalSamples = 0
-
-        for buf in abl {
-            guard let data = buf.mData else { continue }
-            // AVCaptureAudioDataOutput typically delivers Int16 PCM
-            let sampleCount = Int(buf.mDataByteSize) / MemoryLayout<Int16>.size
-            guard sampleCount > 0 else { continue }
-            let ptr = data.assumingMemoryBound(to: Int16.self)
-            for i in 0..<sampleCount {
-                let f = Float(ptr[i]) / 32768.0
-                sumSq += f * f
-            }
-            totalSamples += sampleCount
-        }
-        guard totalSamples > 0 else { return }
-
-        let rms = sqrt(sumSq / Float(totalSamples))
-        // 40× matches StandaloneMicMonitor's baseGain so both show the same level.
-        let raw = min(rms * 40.0, 1.0)
-
-        // Smooth: fast attack, slow decay
-        let alpha: Float = raw > smoothed ? 0.20 : 0.85
-        smoothed = alpha * smoothed + (1.0 - alpha) * raw
-        onLevel(min(smoothed, 1.0))
     }
 }
 

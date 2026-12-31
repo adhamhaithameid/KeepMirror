@@ -60,6 +60,7 @@ struct MirrorPopoverView: View {
 
     @State private var flashOverlay     = false
     @State private var isCapturing      = false
+    @State private var countdownTask: Task<Void, Never>?
     @State private var countdown: Int?  = nil
     @State private var permCheckTimer: Timer?
     @State private var controlsVisible  = false
@@ -78,6 +79,16 @@ struct MirrorPopoverView: View {
                 Color.white.ignoresSafeArea()
                     .transition(.opacity)
                     .allowsHitTesting(false)
+            }
+
+            // Saved photo / achievement message
+            if let toast = controller.toast, countdown == nil {
+                VStack {
+                    Spacer()
+                    toastView(toast)
+                        .padding(.bottom, 52)
+                }
+                .transition(.opacity.combined(with: .move(edge: .bottom)))
             }
 
             // Countdown number
@@ -131,16 +142,20 @@ struct MirrorPopoverView: View {
             startPermCheckTimerIfNeeded()
             // Mic is started/stopped by StatusItemController — not here.
         }
+        .animation(.spring(response: 0.3, dampingFraction: 0.8), value: controller.toast)
+        .task(id: controller.toast) {
+            guard controller.toast != nil else { return }
+            try? await Task.sleep(nanoseconds: 2_500_000_000)
+            if !Task.isCancelled { controller.toast = nil }
+        }
+        .onExitCommand { if countdown != nil { cancelCountdown() } else { onClose() } }
         .onDisappear {
+            cancelCountdown()
             permCheckTimer?.invalidate()
             permCheckTimer = nil
             // Camera and mic stop are handled by StatusItemController.closePopover()
             // as well, but keep camera stop as a fallback.
             controller.stopCamera()
-        }
-        .onChange(of: controller.cameraManager.micPermissionGranted) { granted in
-            // Mic lifecycle is driven by StatusItemController; permission
-            // changes are picked up on next open.
         }
         .onChange(of: controller.settings.micCheckEnabled) { enabled in
             if !enabled { micMonitor.stop() }
@@ -243,33 +258,66 @@ struct MirrorPopoverView: View {
         .help("Open Settings")
     }
 
+    // MARK: - Toast
+
+    private func toastView(_ toast: MirrorToast) -> some View {
+        Button {
+            if let file = toast.file { NSWorkspace.shared.activateFileViewerSelecting([file]) }
+        } label: {
+            Label(toast.text, systemImage: toast.symbol)
+                .font(.system(size: 11, weight: .semibold, design: .rounded))
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .foregroundStyle(.white)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .liquidGlassCapsule()
+                .padding(.horizontal, 10)
+        }
+        .buttonStyle(.plain)
+        .help(toast.file == nil ? "" : "Show in Finder")
+    }
+
     // MARK: - Capture
 
+    /// Tap or Space captures; a second tap during the countdown cancels it.
     private func handleCaptureTrigger() {
-        guard !isCapturing, countdown == nil else { return }
+        if countdown != nil { cancelCountdown(); return }
+        guard !isCapturing else { return }
         let delay = controller.settings.captureCountdown.rawValue
         if delay > 0 { runCountdown(from: delay) } else { fireCapture() }
     }
 
     private func runCountdown(from seconds: Int) {
-        func tick(_ n: Int) {
-            guard n > 0 else { withAnimation { countdown = nil }; fireCapture(); return }
-            withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { countdown = n }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { tick(n - 1) }
+        countdownTask = Task {
+            for n in stride(from: seconds, to: 0, by: -1) {
+                withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { countdown = n }
+                NSHapticFeedbackManager.defaultPerformer.perform(.alignment, performanceTime: .now)
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                if Task.isCancelled { return }
+            }
+            withAnimation { countdown = nil }
+            fireCapture()
         }
-        tick(seconds)
+    }
+
+    private func cancelCountdown() {
+        countdownTask?.cancel()
+        countdownTask = nil
+        withAnimation { countdown = nil }
     }
 
     private func fireCapture() {
         guard !isCapturing else { return }
         isCapturing = true
+        NSHapticFeedbackManager.defaultPerformer.perform(.levelChange, performanceTime: .now)
         if controller.settings.showCaptureFlash {
             withAnimation(.easeIn(duration: 0.04)) { flashOverlay = true }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
                 withAnimation(.easeOut(duration: 0.2)) { flashOverlay = false }
             }
         }
-        controller.capturePhoto()
+        Task { await controller.capturePhoto() }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { isCapturing = false }
     }
 
@@ -336,7 +384,7 @@ struct PopoverMicBadge: View {
     private let ringCount        = 5
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: false)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
             ZStack {
 
                 // ── 1. Bloom aura — large radial haze behind everything ──────
@@ -415,15 +463,15 @@ struct PopoverMicBadge: View {
             // Steady lift shadow
             .shadow(color: .black.opacity(0.28), radius: 8, y: 4)
             .onChange(of: timeline.date) { _ in
-                breathPhase += 0.042   // one cycle ≈ 2.5 s at 60 fps
+                breathPhase += 0.084   // one cycle ≈ 2.5 s at 30 fps
 
                 guard permissionGranted else {
-                    smoothed     = max(0, smoothed - 0.04)
+                    smoothed     = max(0, smoothed - 0.08)
                     prevSmoothed = smoothed
                     return
                 }
 
-                let alpha: Float = level > smoothed ? 0.22 : 0.88
+                let alpha: Float = level > smoothed ? 0.05 : 0.77
                 let next = alpha * smoothed + (1.0 - alpha) * level
 
                 // Detect sharp upward transient → fire sonar pulse

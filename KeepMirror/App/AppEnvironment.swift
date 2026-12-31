@@ -32,6 +32,19 @@ final class KeepMirrorAppEnvironment {
 // MARK: - AppEnvironment factory
 
 enum AppEnvironment {
+    /// The running app's object graph, for entry points that cannot be injected (App Intents).
+    @MainActor static private(set) weak var live: KeepMirrorAppEnvironment?
+
+    /// `live`, waiting briefly if an App Intent launched the app and it is still starting.
+    @MainActor
+    static func current() async throws -> KeepMirrorAppEnvironment {
+        for _ in 0..<50 {
+            if let live { return live }
+            try await Task.sleep(nanoseconds: 100_000_000)
+        }
+        throw KeepMirrorIntentError.notReady
+    }
+
     @MainActor
     static func makeEnvironment() -> KeepMirrorAppEnvironment {
         let settings = MirrorSettings()
@@ -86,7 +99,7 @@ enum AppEnvironment {
         // Inject into controller so settings view can drive reconfiguration
         controller.hotkeyManager = hotkeyManager
 
-        return KeepMirrorAppEnvironment(
+        let environment = KeepMirrorAppEnvironment(
             controller: controller,
             settingsWindowManager: settingsWindowManager,
             statusItemController: statusItemController,
@@ -94,6 +107,8 @@ enum AppEnvironment {
             notchPanelController: notchPanelController,
             hotkeyManager: hotkeyManager
         )
+        live = environment
+        return environment
     }
 }
 

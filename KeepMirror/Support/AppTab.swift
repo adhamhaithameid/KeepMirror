@@ -3,6 +3,7 @@ import Foundation
 enum AppTab: String, CaseIterable, Identifiable {
     case onboarding
     case settings
+    case stats
     case about
 
     var id: String { rawValue }
@@ -11,6 +12,7 @@ enum AppTab: String, CaseIterable, Identifiable {
         switch self {
         case .onboarding: "Onboarding"
         case .settings: "Settings"
+        case .stats:    "Stats"
         case .about:    "About"
         }
     }
@@ -19,6 +21,7 @@ enum AppTab: String, CaseIterable, Identifiable {
         switch self {
         case .onboarding: "sparkles"
         case .settings: "gearshape"
+        case .stats:    "chart.bar.fill"
         case .about:    "info.circle"
         }
     }

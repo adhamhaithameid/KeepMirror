@@ -19,6 +19,7 @@ struct MirrorSettingsTabView: View {
 
     // Controls whether the Test Mic live meter is showing
     @State private var isTestingMic = false
+    @State private var automaticallyChecks = false
 
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
@@ -32,6 +33,7 @@ struct MirrorSettingsTabView: View {
                     if NotchHoverMonitor.currentMacHasNotch { notchSection }
                 }
                 generalSection
+                automationSection
             }
             .padding(.vertical, 8)
         }
@@ -386,6 +388,53 @@ struct MirrorSettingsTabView: View {
             }
             .padding(.vertical, 8)
         }
+    }
+
+    // MARK: - ── Notifications, updates, automation ────────────────────────────
+
+    private var automationSection: some View {
+        SettingsSection(title: "Notifications & Updates", icon: "bell.badge.fill", iconColor: .red) {
+            SettingsToggleRow(
+                label: "Notifications",
+                detail: "Saved photos and new achievements.",
+                isOn: Binding(
+                    get: { settings.notificationsEnabled },
+                    set: { enabled in
+                        guard enabled else { settings.notificationsEnabled = false; return }
+                        Task {
+                            settings.notificationsEnabled = await NotificationManager.shared.requestAuthorization()
+                            if !settings.notificationsEnabled,
+                               let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension") {
+                                NSWorkspace.shared.open(url)
+                            }
+                        }
+                    }
+                ),
+                identifier: "settings.notifications"
+            )
+            SettingsDivider()
+            SettingsToggleRow(
+                label: "Check for Updates Automatically",
+                detail: "Looks for new versions on GitHub.",
+                isOn: Binding(get: { automaticallyChecks },
+                              set: { automaticallyChecks = $0; UpdateManager.shared.automaticallyChecks = $0 }),
+                identifier: "settings.autoUpdate"
+            )
+            SettingsDivider()
+            SettingsRow(label: "Updates", hint: "Check for a new version now.") {
+                Button("Check Now") { UpdateManager.shared.checkForUpdates() }
+                    .controlSize(.small)
+                    .accessibilityIdentifier("settings.checkUpdates")
+            }
+            SettingsDivider()
+            SettingsRow(label: "Siri & Shortcuts", hint: "Say “Open KeepMirror”, or build a shortcut.") {
+                Button("Open Shortcuts") {
+                    if let url = URL(string: "shortcuts://") { NSWorkspace.shared.open(url) }
+                }
+                .controlSize(.small)
+            }
+        }
+        .onAppear { automaticallyChecks = UpdateManager.shared.automaticallyChecks }
     }
 
     // MARK: - Mic permission binding

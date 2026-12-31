@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1430"
+   LastUpgradeVersion = "1600"
    version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
       buildImplicitDependencies = "YES"
+      buildArchitectures = "Automatic"
       runPostActionsOnFailure = "NO">
       <BuildActionEntries>
          <BuildActionEntry
@@ -18,20 +19,6 @@
                BlueprintIdentifier = "FA85E685F488D387E9E735E6"
                BuildableName = "KeepMirror.app"
                BlueprintName = "KeepMirror"
-               ReferencedContainer = "container:KeepMirror.xcodeproj">
-            </BuildableReference>
-         </BuildActionEntry>
-         <BuildActionEntry
-            buildForTesting = "YES"
-            buildForRunning = "YES"
-            buildForProfiling = "YES"
-            buildForArchiving = "YES"
-            buildForAnalyzing = "YES">
-            <BuildableReference
-               BuildableIdentifier = "primary"
-               BlueprintIdentifier = "D280E70D06C0F2140FC4D8D7"
-               BuildableName = "KeepMirrorHelper"
-               BlueprintName = "KeepMirrorHelper"
                ReferencedContainer = "container:KeepMirror.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>

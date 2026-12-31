@@ -24,6 +24,8 @@ struct SettingsWindowView: View {
                             settings: controller.settings,
                             isHotkeyRecording: $isHotkeyRecording
                         )
+                    case .stats:
+                        StatsTabView(controller: controller)
                     case .about:
                         AboutTabView(controller: controller)
                     }
@@ -59,8 +61,8 @@ struct SettingsWindowView: View {
 
     private var tabBar: some View {
         let tabs: [AppTab] = controller.settings.hasCompletedOnboarding
-            ? [.settings, .about]
-            : [.onboarding, .settings, .about]
+            ? [.settings, .stats, .about]
+            : [.onboarding, .settings, .stats, .about]
 
         return HStack(spacing: 4) {
             ForEach(tabs) { tab in

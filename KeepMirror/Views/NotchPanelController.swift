@@ -78,7 +78,7 @@ private struct NotchMirrorView: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
             withAnimation(.easeOut(duration: 0.25)) { flashOverlay = false }
         }
-        controller.capturePhoto()
+        Task { await controller.capturePhoto() }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { isCapturing = false }
     }
 }
@@ -165,6 +165,7 @@ final class NotchPanelController {
 
         // Start mic explicitly now that the panel is visible.
         startMicIfNeeded()
+        controller.recordOpen()
     }
 
     /// Fade the panel out, stop mic immediately, hide it, stop camera.
@@ -180,8 +181,8 @@ final class NotchPanelController {
             ctx.duration = 0.18
             ctx.timingFunction = CAMediaTimingFunction(name: .easeIn)
             panel.animator().alphaValue = 0
-        }) {
-            Task { @MainActor [weak self, weak panel] in
+        }) { [weak self, weak panel] in
+            Task { @MainActor in
                 panel?.orderOut(nil)
                 self?.controller.stopCamera()
             }

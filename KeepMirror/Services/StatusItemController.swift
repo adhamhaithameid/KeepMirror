@@ -140,6 +140,8 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
     func openPopover() {
         if let existing = popover, existing.isShown { return }
         controller.startCamera()
+        controller.toast = nil
+        controller.recordOpen()
 
         // Pre-warm: give the preview layer real dimensions before the popover
         // appears so there's no zero-size blank flash on first open.
@@ -278,6 +280,12 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         settingsItem.isEnabled = true
         settingsItem.image = NSImage(systemSymbolName: "gearshape", accessibilityDescription: nil)
         menu.addItem(settingsItem)
+
+        let updateItem = NSMenuItem(title: "Check for Updates…", action: #selector(checkForUpdates), keyEquivalent: "")
+        updateItem.target = self
+        updateItem.isEnabled = true
+        updateItem.image = NSImage(systemSymbolName: "arrow.triangle.2.circlepath", accessibilityDescription: nil)
+        menu.addItem(updateItem)
         menu.addItem(.separator())
 
         let quitItem = NSMenuItem(title: "Quit KeepMirror", action: #selector(quitApp), keyEquivalent: "q")
@@ -297,5 +305,6 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
             self?.controller.openSettings()
         }
     }
+    @objc private func checkForUpdates() { UpdateManager.shared.checkForUpdates() }
     @objc private func quitApp() { NSApp.terminate(nil) }
 }

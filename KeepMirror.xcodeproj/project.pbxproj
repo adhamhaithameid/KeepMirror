@@ -8,28 +8,33 @@
 
 /* Begin PBXBuildFile section */
 		000BFCD82C197ADE575CA755 /* brand-mark.png in Resources */ = {isa = PBXBuildFile; fileRef = 289FB2BAE342533B81C6738E /* brand-mark.png */; };
+		0A97FAC6D787F21F3B0A28C3 /* UsageStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC2E2582B848FB4BE66A69B7 /* UsageStats.swift */; };
 		0E9EEF7FEAA9674A5DC4A90A /* SettingsWindowManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CA4043287185FACEFD6A490 /* SettingsWindowManager.swift */; };
 		1C8214AD8D88AA0C197BD6D3 /* KeepMirror.icns in Resources */ = {isa = PBXBuildFile; fileRef = 27673E1EE2C96F5E93F7B63E /* KeepMirror.icns */; };
+		2384BB1EF4BDCE8C3A7414B1 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 0CD109C807D767AB8FA48F15 /* Sparkle */; };
 		26B8C7E0B34C44DCFB167457 /* AppTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94BAD010517E9F9FCFB5D44C /* AppTab.swift */; };
+		305E680488BE0260AAF92666 /* StatsTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D73B23B1AC5325A5A10071 /* StatsTabView.swift */; };
 		34AF183CFD8A4A55B4273758 /* NotchHoverMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C14089262738CA4E7257D1A /* NotchHoverMonitor.swift */; };
 		47E695DB47BCE16CF9802659 /* MirrorSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FDF0B8F644F862202B7CF36 /* MirrorSettings.swift */; };
 		49B17415754E7485B9A10AEA /* StandaloneMicMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D4018BB34F60246FB58BCBB /* StandaloneMicMonitor.swift */; };
 		519E721812B94D9B394ED864 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D243F105A0352CE1FE57AC88 /* AppDelegate.swift */; };
 		57C0B82FDAD47C9CC8305AD4 /* MirrorSettingsTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D9981FCDCAED142E423D060 /* MirrorSettingsTabView.swift */; };
 		5DA252A8C1B2FA7274EB7D31 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = C76F745ACB30F18FB9E76A56 /* AppEnvironment.swift */; };
+		5E876209B0CFD231E5F3DFB5 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5ED7154D1EBD5A8539959287 /* NotificationManager.swift */; };
+		5F4252B44F4489A8EFC6382A /* UsageStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC2E2582B848FB4BE66A69B7 /* UsageStats.swift */; };
 		63376EEABD7A10000EEDB306 /* MirrorSettingsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E447DCF3A6F7500DF6AF9D9 /* MirrorSettingsTests.swift */; };
 		678740B62825DE0558D7CB6D /* CameraManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB7A6D93ED94AC038D0662E /* CameraManager.swift */; };
+		6E6D884A8BF2C5AAAE22372D /* KeepMirrorIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88AD778E07922D26D74869B3 /* KeepMirrorIntents.swift */; };
 		823EAB619FA1E52CA96C7509 /* HotkeyRecorderRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C136BC7D4DA944E318BA3F8 /* HotkeyRecorderRow.swift */; };
-		82AC693D51199F8A796F2E82 /* KeepMirrorHelper in Resources */ = {isa = PBXBuildFile; fileRef = 9AF578C0B546463043C83AC0 /* KeepMirrorHelper */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		84DEAD05367FE29A7D444F7D /* SettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A49A07803415E41702CDFED0 /* SettingsStore.swift */; };
 		85BF51CFE7A8D80658714615 /* AboutTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 178AF5160E647D3661AD246C /* AboutTabView.swift */; };
 		90F316FB77FF4BAB9AD710E1 /* MirrorController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9E17C38F0054DFD02495D0 /* MirrorController.swift */; };
 		A27D9005067CC7F5E9C76C5A /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = C01B9086CFBFC202491F7628 /* main.swift */; };
 		A3BA6FD6589A4EDBE5F02885 /* ExternalLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E8A524858111AF342C4C37D /* ExternalLinks.swift */; };
-		A4DE188EAEA8AD74181EAE34 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD75A3EC5F77DE57763BD1E8 /* main.swift */; };
 		AA248108865F1848703CB3FF /* GlobalHotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E7B029CE2541FDA66148180 /* GlobalHotkeyManager.swift */; };
 		AD82600C10DC4A448523EE56 /* LinkOpening.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBF478022AE6F5CE23040257 /* LinkOpening.swift */; };
 		AF7E2BDF99FB0F8AAF1BBD62 /* MirrorSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FDF0B8F644F862202B7CF36 /* MirrorSettings.swift */; };
+		BDF2161F21DEC4480222E7EA /* UpdateManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCF14B6CD995F6703499874F /* UpdateManager.swift */; };
 		D14CCA3388D760356CD328B7 /* shutter.wav in Resources */ = {isa = PBXBuildFile; fileRef = 8507806F17241CD98C60A065 /* shutter.wav */; };
 		D21EFE9174B65AAA33C1209E /* SettingsWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 540BEE88DAA925D397F10A90 /* SettingsWindowView.swift */; };
 		D397C2C2A30DCB0AB22363C0 /* OnboardingTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFACD2AC4B51D01CACD6BEDB /* OnboardingTabView.swift */; };
@@ -40,17 +45,11 @@
 		FB86B2CF552C46FC14C0628A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2D421FCACB2BA4F36836F1AE /* Assets.xcassets */; };
 		FD70294DE1B54A0DF5243973 /* NotchPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 484A9A6904E6616213891267 /* NotchPanelController.swift */; };
 		FD8B385986951A95F462961C /* KeepMirrorUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5629E7A346EC83D187315B2F /* KeepMirrorUITests.swift */; };
+		FEF541E93D6899112AD14B9A /* UsageStatsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 692B60F71862BEF497A8D71A /* UsageStatsTests.swift */; };
 		FFF73A75423DC0285690342C /* KeepMirrorBranding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7958E43C20F04A9F862AC855 /* KeepMirrorBranding.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		571FA4F512172F9C6EC78EAE /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 86AB8CFB98BBAC8095FDCB1B /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = D280E70D06C0F2140FC4D8D7;
-			remoteInfo = KeepMirrorHelper;
-		};
 		BE6E7DBFDC36F8B0CEA5849C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 86AB8CFB98BBAC8095FDCB1B /* Project object */;
@@ -77,27 +76,42 @@
 		540BEE88DAA925D397F10A90 /* SettingsWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowView.swift; sourceTree = "<group>"; };
 		5629E7A346EC83D187315B2F /* KeepMirrorUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepMirrorUITests.swift; sourceTree = "<group>"; };
 		5828D2F92BA5CC6C167DB916 /* KeepMirrorUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KeepMirrorUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5ED7154D1EBD5A8539959287 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		63D73B23B1AC5325A5A10071 /* StatsTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsTabView.swift; sourceTree = "<group>"; };
+		692B60F71862BEF497A8D71A /* UsageStatsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageStatsTests.swift; sourceTree = "<group>"; };
 		6B9E17C38F0054DFD02495D0 /* MirrorController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorController.swift; sourceTree = "<group>"; };
 		6BB7A6D93ED94AC038D0662E /* CameraManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraManager.swift; sourceTree = "<group>"; };
 		6E447DCF3A6F7500DF6AF9D9 /* MirrorSettingsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorSettingsTests.swift; sourceTree = "<group>"; };
 		6E8A524858111AF342C4C37D /* ExternalLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalLinks.swift; sourceTree = "<group>"; };
 		7958E43C20F04A9F862AC855 /* KeepMirrorBranding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepMirrorBranding.swift; sourceTree = "<group>"; };
 		8507806F17241CD98C60A065 /* shutter.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = shutter.wav; sourceTree = "<group>"; };
+		88AD778E07922D26D74869B3 /* KeepMirrorIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepMirrorIntents.swift; sourceTree = "<group>"; };
 		94BAD010517E9F9FCFB5D44C /* AppTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTab.swift; sourceTree = "<group>"; };
-		9AF578C0B546463043C83AC0 /* KeepMirrorHelper */ = {isa = PBXFileReference; includeInIndex = 0; path = KeepMirrorHelper; sourceTree = BUILT_PRODUCTS_DIR; };
 		9C14089262738CA4E7257D1A /* NotchHoverMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchHoverMonitor.swift; sourceTree = "<group>"; };
 		9E7B029CE2541FDA66148180 /* GlobalHotkeyManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotkeyManager.swift; sourceTree = "<group>"; };
 		A49A07803415E41702CDFED0 /* SettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsStore.swift; sourceTree = "<group>"; };
-		AD75A3EC5F77DE57763BD1E8 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		ADDA568390B0C59197DEF615 /* MirrorPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorPopoverView.swift; sourceTree = "<group>"; };
 		B2F32BD88A455D72F203E210 /* KeepMirrorTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = KeepMirrorTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BBF478022AE6F5CE23040257 /* LinkOpening.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkOpening.swift; sourceTree = "<group>"; };
+		BC2E2582B848FB4BE66A69B7 /* UsageStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UsageStats.swift; sourceTree = "<group>"; };
 		C01B9086CFBFC202491F7628 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		C76F745ACB30F18FB9E76A56 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
 		CFACD2AC4B51D01CACD6BEDB /* OnboardingTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingTabView.swift; sourceTree = "<group>"; };
 		D243F105A0352CE1FE57AC88 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		FA48E2499CDD091C7E858225 /* LaunchAtLoginManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginManager.swift; sourceTree = "<group>"; };
+		FCF14B6CD995F6703499874F /* UpdateManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B9D0FE5991CF09B2842FD34B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2384BB1EF4BDCE8C3A7414B1 /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		2D84163CEDC562852BFA40D5 /* KeepMirrorUITests */ = {
@@ -129,19 +143,10 @@
 			path = Support;
 			sourceTree = "<group>";
 		};
-		5ACB5149E46A87F78932CDCE /* KeepMirrorHelper */ = {
-			isa = PBXGroup;
-			children = (
-				AD75A3EC5F77DE57763BD1E8 /* main.swift */,
-			);
-			path = KeepMirrorHelper;
-			sourceTree = "<group>";
-		};
 		67D79F579EC391B63697C593 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				32F72AC388DF311B6DBC1C06 /* KeepMirror.app */,
-				9AF578C0B546463043C83AC0 /* KeepMirrorHelper */,
 				B2F32BD88A455D72F203E210 /* KeepMirrorTests.xctest */,
 				5828D2F92BA5CC6C167DB916 /* KeepMirrorUITests.xctest */,
 			);
@@ -152,7 +157,6 @@
 			isa = PBXGroup;
 			children = (
 				A945D0B442601065B0B4C2E7 /* KeepMirror */,
-				5ACB5149E46A87F78932CDCE /* KeepMirrorHelper */,
 				9623B0D879195AB5796C5C04 /* KeepMirrorTests */,
 				2D84163CEDC562852BFA40D5 /* KeepMirrorUITests */,
 				67D79F579EC391B63697C593 /* Products */,
@@ -163,6 +167,7 @@
 			isa = PBXGroup;
 			children = (
 				3FDF0B8F644F862202B7CF36 /* MirrorSettings.swift */,
+				BC2E2582B848FB4BE66A69B7 /* UsageStats.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -171,6 +176,7 @@
 			isa = PBXGroup;
 			children = (
 				6E447DCF3A6F7500DF6AF9D9 /* MirrorSettingsTests.swift */,
+				692B60F71862BEF497A8D71A /* UsageStatsTests.swift */,
 			);
 			path = KeepMirrorTests;
 			sourceTree = "<group>";
@@ -186,10 +192,19 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		A091B7038A2B24CAB2D327C0 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				88AD778E07922D26D74869B3 /* KeepMirrorIntents.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
 		A945D0B442601065B0B4C2E7 /* KeepMirror */ = {
 			isa = PBXGroup;
 			children = (
 				A048893AB36C633C14B61D3F /* App */,
+				A091B7038A2B24CAB2D327C0 /* Intents */,
 				7D31B08B80BCD5428590969E /* Models */,
 				3F79430BF8395126BD69A961 /* Resources */,
 				BB363988834A624D428D8A70 /* Services */,
@@ -207,10 +222,12 @@
 				FA48E2499CDD091C7E858225 /* LaunchAtLoginManager.swift */,
 				BBF478022AE6F5CE23040257 /* LinkOpening.swift */,
 				9C14089262738CA4E7257D1A /* NotchHoverMonitor.swift */,
+				5ED7154D1EBD5A8539959287 /* NotificationManager.swift */,
 				A49A07803415E41702CDFED0 /* SettingsStore.swift */,
 				1CA4043287185FACEFD6A490 /* SettingsWindowManager.swift */,
 				1D4018BB34F60246FB58BCBB /* StandaloneMicMonitor.swift */,
 				4EA919B7A33B06AB4875FD0D /* StatusItemController.swift */,
+				FCF14B6CD995F6703499874F /* UpdateManager.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -226,6 +243,7 @@
 				484A9A6904E6616213891267 /* NotchPanelController.swift */,
 				CFACD2AC4B51D01CACD6BEDB /* OnboardingTabView.swift */,
 				540BEE88DAA925D397F10A90 /* SettingsWindowView.swift */,
+				63D73B23B1AC5325A5A10071 /* StatsTabView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -249,23 +267,6 @@
 			productName = KeepMirrorTests;
 			productReference = B2F32BD88A455D72F203E210 /* KeepMirrorTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		D280E70D06C0F2140FC4D8D7 /* KeepMirrorHelper */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 0986D49D25EF93381CD36D9E /* Build configuration list for PBXNativeTarget "KeepMirrorHelper" */;
-			buildPhases = (
-				72C3E165713A1681B1A826BB /* Sources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = KeepMirrorHelper;
-			packageProductDependencies = (
-			);
-			productName = KeepMirrorHelper;
-			productReference = 9AF578C0B546463043C83AC0 /* KeepMirrorHelper */;
-			productType = "com.apple.product-type.tool";
 		};
 		F2A96E4C0B8BA80CB3E10EA8 /* KeepMirrorUITests */ = {
 			isa = PBXNativeTarget;
@@ -291,15 +292,15 @@
 			buildPhases = (
 				35EEE74D525B6D2848CB194C /* Sources */,
 				A124433C5B1A95618C3EBF9B /* Resources */,
-				64AF50A6EAFA87A20DAE0364 /* Embed Helper */,
+				B9D0FE5991CF09B2842FD34B /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				B9B02C47A208512DB0EA5F73 /* PBXTargetDependency */,
 			);
 			name = KeepMirror;
 			packageProductDependencies = (
+				0CD109C807D767AB8FA48F15 /* Sparkle */,
 			);
 			productName = KeepMirror;
 			productReference = 32F72AC388DF311B6DBC1C06 /* KeepMirror.app */;
@@ -312,16 +313,13 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
-					D280E70D06C0F2140FC4D8D7 = {
-						ProvisioningStyle = Automatic;
-					};
 					F2A96E4C0B8BA80CB3E10EA8 = {
 						TestTargetID = FA85E685F488D387E9E735E6;
 					};
 					FA85E685F488D387E9E735E6 = {
-						ProvisioningStyle = Automatic;
+						ProvisioningStyle = Manual;
 					};
 				};
 			};
@@ -334,13 +332,15 @@
 			);
 			mainGroup = 740727386091FBCD582BF5F8;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				B0777F5BF9AA6CCA8B07DD2A /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 67D79F579EC391B63697C593 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				FA85E685F488D387E9E735E6 /* KeepMirror */,
-				D280E70D06C0F2140FC4D8D7 /* KeepMirrorHelper */,
 				3B00F8D69D2971A942E0FE95 /* KeepMirrorTests */,
 				F2A96E4C0B8BA80CB3E10EA8 /* KeepMirrorUITests */,
 			);
@@ -357,33 +357,10 @@
 				000BFCD82C197ADE575CA755 /* brand-mark.png in Resources */,
 				DAF92795F8D4ECF441AF811E /* profile.png in Resources */,
 				D14CCA3388D760356CD328B7 /* shutter.wav in Resources */,
-				82AC693D51199F8A796F2E82 /* KeepMirrorHelper in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		64AF50A6EAFA87A20DAE0364 /* Embed Helper */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Embed Helper";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(TARGET_BUILD_DIR)/$(CONTENTS_FOLDER_PATH)/Helpers/KeepMirrorHelper",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "set -euo pipefail\nDEST=\"$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH/Helpers\"\nmkdir -p \"$DEST\"\ncp \"$BUILT_PRODUCTS_DIR/KeepMirrorHelper\" \"$DEST/KeepMirrorHelper\"\nchmod +x \"$DEST/KeepMirrorHelper\"\n";
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		138AF0ED41555FE836EAA71E /* Sources */ = {
@@ -392,6 +369,8 @@
 			files = (
 				47E695DB47BCE16CF9802659 /* MirrorSettings.swift in Sources */,
 				63376EEABD7A10000EEDB306 /* MirrorSettingsTests.swift in Sources */,
+				0A97FAC6D787F21F3B0A28C3 /* UsageStats.swift in Sources */,
+				FEF541E93D6899112AD14B9A /* UsageStatsTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -416,6 +395,7 @@
 				AA248108865F1848703CB3FF /* GlobalHotkeyManager.swift in Sources */,
 				823EAB619FA1E52CA96C7509 /* HotkeyRecorderRow.swift in Sources */,
 				FFF73A75423DC0285690342C /* KeepMirrorBranding.swift in Sources */,
+				6E6D884A8BF2C5AAAE22372D /* KeepMirrorIntents.swift in Sources */,
 				DECA470CD36A7C8F953C38C8 /* LaunchAtLoginManager.swift in Sources */,
 				AD82600C10DC4A448523EE56 /* LinkOpening.swift in Sources */,
 				90F316FB77FF4BAB9AD710E1 /* MirrorController.swift in Sources */,
@@ -424,21 +404,17 @@
 				57C0B82FDAD47C9CC8305AD4 /* MirrorSettingsTabView.swift in Sources */,
 				34AF183CFD8A4A55B4273758 /* NotchHoverMonitor.swift in Sources */,
 				FD70294DE1B54A0DF5243973 /* NotchPanelController.swift in Sources */,
+				5E876209B0CFD231E5F3DFB5 /* NotificationManager.swift in Sources */,
 				D397C2C2A30DCB0AB22363C0 /* OnboardingTabView.swift in Sources */,
 				84DEAD05367FE29A7D444F7D /* SettingsStore.swift in Sources */,
 				0E9EEF7FEAA9674A5DC4A90A /* SettingsWindowManager.swift in Sources */,
 				D21EFE9174B65AAA33C1209E /* SettingsWindowView.swift in Sources */,
 				49B17415754E7485B9A10AEA /* StandaloneMicMonitor.swift in Sources */,
+				305E680488BE0260AAF92666 /* StatsTabView.swift in Sources */,
 				D860D2D293FE28F39B7B72F2 /* StatusItemController.swift in Sources */,
+				BDF2161F21DEC4480222E7EA /* UpdateManager.swift in Sources */,
+				5F4252B44F4489A8EFC6382A /* UsageStats.swift in Sources */,
 				A27D9005067CC7F5E9C76C5A /* main.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		72C3E165713A1681B1A826BB /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				A4DE188EAEA8AD74181EAE34 /* main.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -449,11 +425,6 @@
 			isa = PBXTargetDependency;
 			target = FA85E685F488D387E9E735E6 /* KeepMirror */;
 			targetProxy = BE6E7DBFDC36F8B0CEA5849C /* PBXContainerItemProxy */;
-		};
-		B9B02C47A208512DB0EA5F73 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = D280E70D06C0F2140FC4D8D7 /* KeepMirrorHelper */;
-			targetProxy = 571FA4F512172F9C6EC78EAE /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -492,7 +463,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -512,7 +483,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -521,25 +492,6 @@
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
-			};
-			name = Debug;
-		};
-		15314239B40430A074B15EA8 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = KeepMirrorHelper/KeepMirrorHelper.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				OTHER_SWIFT_FLAGS = "-parse-as-library";
-				PRODUCT_BUNDLE_IDENTIFIER = com.adhamhaithameid.keepmirror.helper;
-				PRODUCT_NAME = KeepMirrorHelper;
-				SDKROOT = macosx;
 			};
 			name = Debug;
 		};
@@ -584,10 +536,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = KeepMirror/KeepMirror.entitlements;
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
 				INFOPLIST_FILE = KeepMirror/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -634,34 +586,15 @@
 			};
 			name = Debug;
 		};
-		C5C337E49EBE41BDC4FE6777 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = KeepMirrorHelper/KeepMirrorHelper.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				OTHER_SWIFT_FLAGS = "-parse-as-library";
-				PRODUCT_BUNDLE_IDENTIFIER = com.adhamhaithameid.keepmirror.helper;
-				PRODUCT_NAME = KeepMirrorHelper;
-				SDKROOT = macosx;
-			};
-			name = Release;
-		};
 		DF64258FF0C4D71F7ED76BDF /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = KeepMirror/KeepMirror.entitlements;
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
 				INFOPLIST_FILE = KeepMirror/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -708,7 +641,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -722,7 +655,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -736,15 +669,6 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		0986D49D25EF93381CD36D9E /* Build configuration list for PBXNativeTarget "KeepMirrorHelper" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				15314239B40430A074B15EA8 /* Debug */,
-				C5C337E49EBE41BDC4FE6777 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
 		2AF433FE974E96EB915497E9 /* Build configuration list for PBXNativeTarget "KeepMirrorUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -782,6 +706,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		B0777F5BF9AA6CCA8B07DD2A /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.10.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0CD109C807D767AB8FA48F15 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B0777F5BF9AA6CCA8B07DD2A /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 86AB8CFB98BBAC8095FDCB1B /* Project object */;
 }

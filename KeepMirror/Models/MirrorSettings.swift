@@ -1,3 +1,4 @@
+import AVFoundation
 import Carbon.HIToolbox
 import Foundation
 
@@ -150,12 +151,13 @@ final class MirrorSettings: ObservableObject {
         static let startAtLogin        = "startAtLogin"
         static let showCaptureFlash    = "showCaptureFlash"
         static let hasCompletedOnboarding = "hasCompletedOnboarding"
+        static let notificationsEnabled = "notificationsEnabled"
         // Hotkey
         static let hotkeyKeyCode       = "hotkeyKeyCode"
         static let hotkeyModifiers     = "hotkeyModifiers"
     }
 
-    private let defaults: UserDefaults
+    let defaults: UserDefaults
 
     // MARK: - Mirror
 
@@ -247,6 +249,10 @@ final class MirrorSettings: ObservableObject {
         didSet { defaults.set(showCaptureFlash, forKey: Keys.showCaptureFlash) }
     }
 
+    @Published var notificationsEnabled: Bool {
+        didSet { defaults.set(notificationsEnabled, forKey: Keys.notificationsEnabled) }
+    }
+
     // MARK: - Hotkey
 
     /// Carbon key code for the toggle shortcut (default: kVK_ANSI_M = 46)
@@ -298,6 +304,8 @@ final class MirrorSettings: ObservableObject {
         self.startAtLogin    = defaults.bool(forKey: Keys.startAtLogin)
         self.showCaptureFlash = defaults.object(forKey: Keys.showCaptureFlash) as? Bool ?? true
 
+        self.notificationsEnabled = defaults.bool(forKey: Keys.notificationsEnabled)
+
         // Hotkey — default ⌘⇧M (kVK_ANSI_M = 46, cmdKey|shiftKey = 4352)
         let storedKeyCode = defaults.object(forKey: Keys.hotkeyKeyCode) as? Int
         self.hotkeyKeyCode  = UInt32(storedKeyCode ?? 46)
@@ -305,7 +313,3 @@ final class MirrorSettings: ObservableObject {
         self.hotkeyModifiers = UInt32(storedMods ?? (cmdKey | shiftKey))
     }
 }
-
-// MARK: - AVFoundation import (needed for avPreset)
-
-import AVFoundation

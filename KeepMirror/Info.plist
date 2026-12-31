@@ -26,9 +26,13 @@
 	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>KeepMirror uses your camera to show you a real-time mirror view in the menu bar.</string>
-	<key>NSMicrophoneUsageDescription</key>
-	<string>KeepMirror can optionally monitor your microphone level to display a reactive mic indicator in the mirror view.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Adham Haitham. All rights reserved.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>KeepMirror can optionally monitor your microphone level to display a reactive mic indicator in the mirror view.</string>
+	<key>SUFeedURL</key>
+	<string>https://github.com/adhamhaithameid/KeepMirror/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>bSHP662zZZqO3UqgV07mUfUud0JAK7YK2NDFHQtFBWQ=</string>
 </dict>
 </plist>
