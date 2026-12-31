@@ -1,6 +1,6 @@
 cask "keepmirror" do
   version "1.1.0"
-  sha256 "2e9145aac78093a7ba08b2e9c51876bac2557624c593586e94ea98c8b49db61c"
+  sha256 "40ff0b979f5b402a9ec30ae38bef0c26a1cddc9b4915e10c7d746925290fb7c5"
 
   url "https://github.com/adhamhaithameid/KeepMirror/releases/download/v#{version}/KeepMirror-#{version}-universal.zip"
   name "KeepMirror"
