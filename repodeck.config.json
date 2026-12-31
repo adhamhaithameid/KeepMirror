@@ -1,0 +1,116 @@
+{
+  "$schema": "https://adhamhaithameid.github.io/repodeck/schema.json",
+  "version": 1,
+  "site": {
+    "title": "KeepMirror",
+    "editUrl": "https://github.com/adhamhaithameid/KeepMirror/edit/main/repodeck.config.json"
+  },
+  "theme": {
+    "mode": "auto",
+    "toggle": true
+  },
+  "background": {
+    "type": "pattern",
+    "pattern": "hero/topography",
+    "opacity": 0.35,
+    "scale": 1,
+    "rotation": 0
+  },
+  "sections": [
+    {
+      "id": "links",
+      "title": "Links",
+      "cards": [
+        {
+          "id": "website",
+          "title": "Website",
+          "icon": "globe",
+          "href": "https://keepmirror.pages.dev",
+          "size": "wide"
+        },
+        {
+          "id": "source",
+          "title": "Source code",
+          "icon": "github",
+          "href": "https://github.com/adhamhaithameid/KeepMirror",
+          "size": "wide",
+          "surface": {
+            "style": "accent"
+          },
+          "buttons": [
+            {
+              "kind": "visit",
+              "style": "solid"
+            },
+            {
+              "kind": "share"
+            }
+          ]
+        },
+        {
+          "id": "docs",
+          "title": "Documentation",
+          "icon": "book-open",
+          "href": "https://github.com/adhamhaithameid/KeepMirror/tree/main/docs",
+          "size": "row"
+        },
+        {
+          "id": "releases",
+          "title": "Releases",
+          "icon": "download",
+          "href": "https://github.com/adhamhaithameid/KeepMirror/releases",
+          "size": "row"
+        },
+        {
+          "id": "issues",
+          "title": "Issues",
+          "icon": "bug",
+          "href": "https://github.com/adhamhaithameid/KeepMirror/issues",
+          "size": "row",
+          "columns": 4
+        },
+        {
+          "id": "map-floorplan",
+          "title": "Floorplan map",
+          "icon": "git-branch",
+          "href": "map:floorplan",
+          "size": "row"
+        },
+        {
+          "id": "map-graphify",
+          "title": "Graphify graph",
+          "icon": "git-branch",
+          "href": "map:graphify",
+          "size": "row"
+        },
+        {
+          "id": "map-codebase-index",
+          "title": "Codebase index",
+          "icon": "git-branch",
+          "href": "map:codebase-index",
+          "size": "row"
+        }
+      ]
+    }
+  ],
+  "addons": [
+    {
+      "id": "floorplan",
+      "enabled": true,
+      "publish": true,
+      "autoUpdate": true
+    },
+    {
+      "id": "graphify",
+      "enabled": true,
+      "publish": true,
+      "autoUpdate": true
+    },
+    {
+      "id": "codebase-index",
+      "enabled": true,
+      "publish": true,
+      "autoUpdate": true
+    }
+  ]
+}
